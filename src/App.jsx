@@ -12,16 +12,23 @@ const films = [
 
 function App() {
   const [genre, setGenre] = useState(films)
-  const [search, setSearch] = useState("")
+  const [searchGenre, setSearchGenre] = useState("")
+  const [searchTitle, setSearchTitle] = useState("")
 
   useEffect(() => {
-    const risultato = films.filter(film => film.genre.toLowerCase().includes(search))
+    const risultato = films.filter(film => film.genre.toLowerCase().includes(searchGenre))
     setGenre(risultato)
-  }, [search])
+  }, [searchGenre])
+
+  useEffect(() => {
+    const risultato = films.filter(film => film.title.toLowerCase().includes(searchTitle))
+    setGenre(risultato)
+  }, [searchTitle])
 
   return (
     <>
-      <input type="text" placeholder='Search for genre' value={search} onChange={e => setSearch(e.target.value)} />
+      <input type="text" placeholder='Search for genre' value={searchGenre} onChange={e => setSearchGenre(e.target.value)} />
+      <input type="text" placeholder='Search for title' value={searchTitle} onChange={e => setSearchTitle(e.target.value)} />
       <ul>
         {genre.map((film, i) => {
 
